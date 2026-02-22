@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>オールスター感謝祭 クイズ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <!-- 登録画面 -->
+  <div id="register-screen" class="screen active">
+    <div class="register-container">
+      <div class="logo-section">
+        <div class="star-icon">★</div>
+        <h1 id="app-title">オールスター<br>感謝祭</h1>
+        <p class="subtitle" id="app-subtitle">クイズに参加しよう！</p>
+      </div>
+      <div class="register-form">
+        <input type="text" id="player-name" placeholder="名前を入力" maxlength="20" autocomplete="off">
+        <button id="register-btn" class="btn-primary">参加する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 待機画面 -->
+  <div id="waiting-screen" class="screen">
+    <div class="waiting-container">
+      <div class="pulse-ring"></div>
+      <div class="waiting-icon">🎯</div>
+      <h2 id="player-display-name"></h2>
+      <p class="waiting-text">問題が出題されるまでお待ちください...</p>
+      <div class="waiting-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 回答画面 -->
+  <div id="question-screen" class="screen">
+    <div class="question-container">
+      <div class="timer-bar">
+        <div id="timer-fill" class="timer-fill"></div>
+      </div>
+      <div class="question-text" id="question-text"></div>
+      <div class="choices" id="choices-container">
+        <button class="choice-btn choice-a" data-answer="A">
+          <span class="choice-label">A</span>
+          <span class="choice-content">
+            <img class="choice-img" id="choice-img-a" style="display:none;">
+            <span class="choice-text" id="choice-a-text"></span>
+          </span>
+        </button>
+        <button class="choice-btn choice-b" data-answer="B">
+          <span class="choice-label">B</span>
+          <span class="choice-content">
+            <img class="choice-img" id="choice-img-b" style="display:none;">
+            <span class="choice-text" id="choice-b-text"></span>
+          </span>
+        </button>
+        <button class="choice-btn choice-c" data-answer="C">
+          <span class="choice-label">C</span>
+          <span class="choice-content">
+            <img class="choice-img" id="choice-img-c" style="display:none;">
+            <span class="choice-text" id="choice-c-text"></span>
+          </span>
+        </button>
+        <button class="choice-btn choice-d" data-answer="D">
+          <span class="choice-label">D</span>
+          <span class="choice-content">
+            <img class="choice-img" id="choice-img-d" style="display:none;">
+            <span class="choice-text" id="choice-d-text"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 回答済み画面 -->
+  <div id="answered-screen" class="screen">
+    <div class="answered-container">
+      <div class="check-icon" id="answered-icon">✓</div>
+      <p id="answered-text">回答を送信しました</p>
+      <p class="sub-text">結果をお待ちください...</p>
+      <div id="live-vote-section" class="live-vote-section" style="display:none;">
+        <p class="live-vote-title">📊 リアルタイム投票状況</p>
+        <div class="live-vote-bars">
+          <div class="live-vote-row">
+            <span class="live-vote-label label-a-color">A</span>
+            <div class="live-vote-track">
+              <div class="live-vote-fill live-fill-a" id="live-fill-a"></div>
+            </div>
+            <span class="live-vote-pct" id="live-pct-a">0%</span>
+          </div>
+          <div class="live-vote-row">
+            <span class="live-vote-label label-b-color">B</span>
+            <div class="live-vote-track">
+              <div class="live-vote-fill live-fill-b" id="live-fill-b"></div>
+            </div>
+            <span class="live-vote-pct" id="live-pct-b">0%</span>
+          </div>
+          <div class="live-vote-row">
+            <span class="live-vote-label label-c-color">C</span>
+            <div class="live-vote-track">
+              <div class="live-vote-fill live-fill-c" id="live-fill-c"></div>
+            </div>
+            <span class="live-vote-pct" id="live-pct-c">0%</span>
+          </div>
+          <div class="live-vote-row">
+            <span class="live-vote-label label-d-color">D</span>
+            <div class="live-vote-track">
+              <div class="live-vote-fill live-fill-d" id="live-fill-d"></div>
+            </div>
+            <span class="live-vote-pct" id="live-pct-d">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 結果画面 -->
+  <div id="result-screen" class="screen">
+    <div class="result-container">
+      <div class="result-icon" id="result-icon"></div>
+      <h2 id="result-title"></h2>
+      <p id="result-detail"></p>
+      <div id="my-rank" class="my-rank"></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+
+</html>

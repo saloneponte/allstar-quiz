@@ -1,0 +1,61 @@
+{
+  "settings": {
+    "title": "りょうくんまいまいクイズ",
+    "subtitle": "QUIZ SHOW",
+    "cover_pattern": "red",
+    "title_music": "theme"
+  },
+  "players": [],
+  "questions": [
+    {
+      "id": 1,
+      "text": "Highest mountain in Japan?",
+      "choice_a": "Fuji",
+      "choice_b": "Kita",
+      "choice_c": "Hotaka",
+      "choice_d": "Yari",
+      "correct_answer": "A",
+      "time_limit": 10,
+      "order_num": 1
+    },
+    {
+      "id": 2,
+      "text": "Japan in English?",
+      "choice_a": "Nippon",
+      "choice_b": "Nihon",
+      "choice_c": "Japan",
+      "choice_d": "Japon",
+      "correct_answer": "C",
+      "time_limit": 10,
+      "order_num": 2
+    },
+    {
+      "id": 3,
+      "text": "2024 Olympics host?",
+      "choice_a": "Tokyo",
+      "choice_b": "Paris",
+      "choice_c": "Los Angeles",
+      "choice_d": "London",
+      "correct_answer": "B",
+      "time_limit": 15,
+      "order_num": 3
+    },
+    {
+      "id": 4,
+      "text": "Test Question",
+      "choice_a": "Option A",
+      "choice_b": "Option B",
+      "choice_c": "Option C",
+      "choice_d": "Option D",
+      "image_a": null,
+      "image_b": null,
+      "image_c": null,
+      "image_d": null,
+      "correct_answer": "A",
+      "time_limit": 10,
+      "order_num": 4
+    }
+  ],
+  "answers": [],
+  "nextQuestionId": 5
+}

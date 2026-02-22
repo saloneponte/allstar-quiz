@@ -1,0 +1,16 @@
+{
+  "name": "allstar-quiz",
+  "version": "1.0.0",
+  "description": "オールスター感謝祭風クイズシステム",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "multer": "^2.0.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.7.5",
+    "uuid": "^9.0.1"
+  }
+}

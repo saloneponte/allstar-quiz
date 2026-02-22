@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: allstar-quiz
+    runtime: node
+    buildCommand: npm install
+    startCommand: node server.js
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production

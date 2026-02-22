@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>メインスクリーン - オールスター感謝祭</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/screen/screen.css">
+</head>
+
+<body>
+    <!-- 待機画面 -->
+    <div id="waiting-view" class="view active">
+        <div class="waiting-wrapper">
+            <div class="stage-lights"></div>
+            <div class="main-title">
+                <div class="title-star">★</div>
+                <h1 id="main-title">オールスター<br>感謝祭</h1>
+                <div class="title-sub" id="main-subtitle">QUIZ SHOW</div>
+            </div>
+            <div class="qr-section" id="qr-section" style="display:none;">
+                <img id="screen-qr" alt="QRコード">
+                <p id="screen-qr-url"></p>
+                <p class="qr-label">スマホでQRを読み取って参加！</p>
+            </div>
+            <div class="player-counter">
+                <span class="counter-label">参加者</span>
+                <span class="counter-number" id="screen-player-count">0</span>
+                <span class="counter-unit">人</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 問題表示 -->
+    <div id="question-view" class="view">
+        <div class="question-wrapper">
+            <div class="q-header">
+                <div class="q-points-badge" id="q-points-badge" style="display:none;">CHANCE x10</div>
+                <div class="timer-circle" id="timer-circle">
+                    <svg viewBox="0 0 120 120">
+                        <circle class="timer-bg" cx="60" cy="60" r="54"></circle>
+                        <circle class="timer-progress" id="timer-progress" cx="60" cy="60" r="54"></circle>
+                    </svg>
+                    <span class="timer-text" id="timer-text">10</span>
+                </div>
+            </div>
+            <div class="q-body">
+                <img id="screen-question-image" class="q-main-image" style="display:none;">
+                <h2 class="q-text" id="screen-question-text"></h2>
+                <div class="q-choices" id="q-choices">
+                    <div class="q-choice choice-a" id="q-choice-a">
+                        <div class="q-choice-main">
+                            <span class="q-choice-label">A</span>
+                            <div class="q-choice-content">
+                                <img class="q-choice-img" id="sq-img-a" style="display:none;">
+                                <span class="q-choice-text" id="sq-a"></span>
+                            </div>
+                        </div>
+                        <div class="q-choice-vote">
+                            <div class="vote-bar-track">
+                                <div class="vote-bar-fill vote-bar-a" id="vote-bar-a" style="width:0%"></div>
+                            </div>
+                            <span class="vote-pct" id="vote-pct-a">0%</span>
+                        </div>
+                    </div>
+                    <div class="q-choice choice-b" id="q-choice-b">
+                        <div class="q-choice-main">
+                            <span class="q-choice-label">B</span>
+                            <div class="q-choice-content">
+                                <img class="q-choice-img" id="sq-img-b" style="display:none;">
+                                <span class="q-choice-text" id="sq-b"></span>
+                            </div>
+                        </div>
+                        <div class="q-choice-vote">
+                            <div class="vote-bar-track">
+                                <div class="vote-bar-fill vote-bar-b" id="vote-bar-b" style="width:0%"></div>
+                            </div>
+                            <span class="vote-pct" id="vote-pct-b">0%</span>
+                        </div>
+                    </div>
+                    <div class="q-choice choice-c" id="q-choice-c">
+                        <div class="q-choice-main">
+                            <span class="q-choice-label">C</span>
+                            <div class="q-choice-content">
+                                <img class="q-choice-img" id="sq-img-c" style="display:none;">
+                                <span class="q-choice-text" id="sq-c"></span>
+                            </div>
+                        </div>
+                        <div class="q-choice-vote">
+                            <div class="vote-bar-track">
+                                <div class="vote-bar-fill vote-bar-c" id="vote-bar-c" style="width:0%"></div>
+                            </div>
+                            <span class="vote-pct" id="vote-pct-c">0%</span>
+                        </div>
+                    </div>
+                    <div class="q-choice choice-d" id="q-choice-d">
+                        <div class="q-choice-main">
+                            <span class="q-choice-label">D</span>
+                            <div class="q-choice-content">
+                                <img class="q-choice-img" id="sq-img-d" style="display:none;">
+                                <span class="q-choice-text" id="sq-d"></span>
+                            </div>
+                        </div>
+                        <div class="q-choice-vote">
+                            <div class="vote-bar-track">
+                                <div class="vote-bar-fill vote-bar-d" id="vote-bar-d" style="width:0%"></div>
+                            </div>
+                            <span class="vote-pct" id="vote-pct-d">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="answered-bar">
+                <div class="answered-fill" id="answered-fill"></div>
+                <span class="answered-label" id="answered-label">0 / 0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 結果表示 -->
+    <div id="result-view" class="view">
+        <div class="result-wrapper">
+            <h2 class="result-title" id="result-q-text"></h2>
+            <div class="result-answer">
+                <span class="result-correct-label">正解</span>
+                <span class="result-correct-text" id="result-correct"></span>
+            </div>
+            <div class="result-bars" id="result-bars"></div>
+        </div>
+    </div>
+
+    <!-- ランキング表示 -->
+    <div id="ranking-view" class="view">
+        <div class="ranking-wrapper">
+            <h2 class="ranking-title">🏆 ランキング</h2>
+            <div class="ranking-list" id="ranking-list"></div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/screen/screen.js"></script>
+</body>
+
+</html>

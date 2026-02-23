@@ -179,8 +179,17 @@ app.post('/api/register', (req, res) => {
 
 // ===== REST API: QR Code =====
 app.get('/api/qrcode', async (req, res) => {
-    const ip = getLocalIP();
-    const url = `http://${ip}:3000`;
+    let url;
+    if (process.env.RENDER || process.env.NODE_ENV === 'production') {
+        // クラウド環境: リクエストのHostヘッダーから公開URLを生成
+        const protocol = req.headers['x-forwarded-proto'] || 'https';
+        const host = req.headers.host;
+        url = `${protocol}://${host}`;
+    } else {
+        // ローカル環境: ローカルIPを使用
+        const ip = getLocalIP();
+        url = `http://${ip}:${PORT}`;
+    }
     try {
         const qrDataUrl = await QRCode.toDataURL(url, { width: 400, margin: 2 });
         res.json({ url, qrDataUrl });
